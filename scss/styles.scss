@@ -1,0 +1,243 @@
+@import "variables";
+@import "mixins";
+@import "base";
+
+.site-header {
+  background: linear-gradient(135deg, $azul-oscuro, $azul-principal);
+  color: $blanco;
+  overflow: hidden;
+
+  .navbar {
+    background: transparent !important;
+  }
+
+  .navbar-brand {
+    color: $blanco !important;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-link {
+    color: $blanco !important;
+    font-weight: 600;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  .hero {
+    width: min($container, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 2rem 0 2.5rem;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 1.5rem;
+    align-items: center;
+
+    .hero-copy {
+      @include fade-up;
+
+      .hero-tag {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 0.4rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        margin-bottom: 0.75rem;
+      }
+
+      p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        max-width: 60ch;
+        opacity: 0.95;
+      }
+
+      .hero-actions {
+        margin-top: 1.25rem;
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+    }
+
+    .hero-card {
+      @extend %card-base;
+      overflow: hidden;
+      @include fade-up(0.9s);
+
+      img {
+        width: 100%;
+        height: 100%;
+        min-height: 280px;
+        object-fit: cover;
+        animation: zoomIn 0.9s ease both;
+      }
+    }
+  }
+}
+
+.section-card {
+  @extend %card-base;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+
+  .mini-card {
+    background: $blanco;
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    @include fade-up;
+
+    h3 {
+      margin-bottom: 0.5rem;
+      color: $azul-oscuro;
+    }
+
+    p {
+      line-height: 1.6;
+      color: $muted;
+    }
+  }
+}
+
+.autos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+
+  .auto-card {
+    @extend %card-base;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    @include fade-up;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1rem;
+
+      h3 {
+        margin-bottom: 0.5rem;
+        color: $azul-oscuro;
+      }
+
+      p {
+        color: $muted;
+        line-height: 1.6;
+        margin-bottom: 0.75rem;
+      }
+    }
+  }
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 0.9rem;
+
+  label {
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    border: 1px solid #dbe3ee;
+    background: $blanco;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $azul-principal;
+      box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.12);
+    }
+  }
+}
+
+.contact-info {
+  @extend %card-base;
+  padding: 1.25rem;
+
+  ul {
+    margin: 1rem 0 0;
+    padding-left: 1.1rem;
+    line-height: 1.8;
+  }
+}
+
+.btn-vw {
+  @extend %button-base;
+  background: linear-gradient(135deg, $azul-oscuro, $azul-principal);
+  color: $blanco;
+  border: 0;
+
+  &:hover {
+    color: $blanco;
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 992px) {
+  .site-header .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid,
+  .autos-grid,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header .hero {
+    padding-top: 1.2rem;
+
+    .hero-copy {
+      text-align: center;
+
+      .hero-actions {
+        justify-content: center;
+      }
+    }
+  }
+
+  .section-card {
+    padding: 1rem;
+  }
+}

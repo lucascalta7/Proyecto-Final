@@ -1,0 +1,31 @@
+@mixin respond($size) {
+  @if $size == mobile {
+    @media (max-width: 600px) { @content; }
+  } @else if $size == tablet {
+    @media (max-width: 992px) { @content; }
+  } @else if $size == desktop {
+    @media (min-width: 993px) { @content; }
+  }
+}
+
+%card-base {
+  background: $tarjeta;
+  border-radius: $radius;
+  box-shadow: $sombra;
+}
+
+%button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+@mixin fade-up($duration: 0.75s, $delay: 0s) {
+  animation: fadeUp $duration ease both;
+  animation-delay: $delay;
+}
